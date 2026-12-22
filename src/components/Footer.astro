@@ -1,0 +1,35 @@
+---
+import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
+
+interface Props { theme?: 'nacht' | 'brunch' }
+const { theme = 'nacht' } = Astro.props;
+const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+const socialLinks = Object.entries(site.socials).filter(([, url]) => url);
+---
+
+<footer class:list={['site-footer', `site-footer--${theme}`]}>
+  <div class="container site-footer__inner">
+    <div class="site-footer__logo"><span>Nacht van de</span><span>Burgemeester</span></div>
+    <p>Een organisatie van {site.organizer}</p>
+    <p>Contact: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+    {socialLinks.length > 0
+      ? <p class="site-footer__socials">{socialLinks.map(([name, url]) => <a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a>)}</p>
+      : <p>[SOCIALE MEDIA]</p>}
+    {needsConsent && <button type="button" data-cookie-settings>Cookie-instellingen</button>}
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-footer); color: rgb(255 255 255 / 0.8); font-size: 15px; }
+  .site-footer__inner { padding-block: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .site-footer__logo {
+    display: flex; flex-direction: column; color: var(--color-white);
+    font-family: var(--font-heading); font-weight: 900; font-size: 16px; line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .site-footer__logo span:last-child { color: var(--color-accent); }
+  .site-footer a { color: var(--color-accent); }
+  .site-footer--brunch a, .site-footer a:hover { color: var(--color-white); }
+  .site-footer__socials { display: flex; gap: var(--space-s); }
+  .site-footer button { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: underline; }
+</style>

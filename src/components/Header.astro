@@ -1,0 +1,81 @@
+---
+import { site } from '../site.config';
+
+interface Props { theme?: 'nacht' | 'brunch' }
+const { theme = 'nacht' } = Astro.props;
+const { nav, cta } = site.menus[theme];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label={`${site.name}, naar de homepage`}>
+      <span>Nacht van de</span>
+      <span class="site-header__logo-accent">Burgemeester</span>
+    </a>
+
+    <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="site-header__burger" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      {nav.map((item) => <a class="site-nav__link" href={item.href}>{item.label}</a>)}
+      <a class:list={['btn btn--small', theme === 'brunch' ? 'btn--blue' : 'btn--primary']} href={cta.href}>{cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    }),
+  );
+</script>
+
+<style>
+  .site-header { position: relative; z-index: 50; border-bottom: 1px solid var(--color-line); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 18px; }
+  .site-header__logo {
+    display: flex; flex-direction: column; text-decoration: none; color: var(--color-text);
+    font-family: var(--font-heading); font-weight: 900; font-size: 18px; line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  :global(.theme-nacht) .site-header__logo-accent { color: var(--color-accent); }
+  .site-nav { display: flex; align-items: center; gap: 4px 26px; font-size: 15px; font-weight: 500; }
+  .site-nav__link { color: var(--color-text); text-decoration: none; padding: 10px 0; }
+  .site-nav__link:hover { color: var(--color-link); }
+
+  .site-header__toggle { display: none; background: none; border: 0; padding: 21px 10px; margin-right: -10px; cursor: pointer; }
+  .site-header__burger, .site-header__burger::before, .site-header__burger::after {
+    display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
+  }
+  .site-header__burger::before, .site-header__burger::after { content: ''; position: absolute; }
+  .site-header__burger::before { top: -7px; }
+  .site-header__burger::after { top: 7px; }
+  [aria-expanded='true'] .site-header__burger { background: transparent; }
+  [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
+  [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 860px) {
+    .site-header__toggle { display: block; }
+    .site-nav {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch;
+      padding: var(--space-s) var(--gutter) var(--space-m);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-line);
+      box-shadow: var(--shadow-m);
+    }
+    .site-nav.is-open { display: flex; }
+    .site-nav .btn { margin-top: var(--space-xs); }
+  }
+</style>

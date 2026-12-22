@@ -1,0 +1,108 @@
+/*
+ * Huisstijl per klant.
+ * Dit is het enige stijlbestand dat je per klant écht moet aanpassen
+ * (vergelijkbaar met de ACSS-instellingen in de blueprint).
+ *
+ * Lettertypes kies je in astro.config.mjs (fonts). Astro host ze zelf,
+ * de cssVariable die je daar opgeeft gebruik je hieronder.
+ */
+
+:root {
+  /* Huisstijlkleuren van het event */
+  --color-yellow: #f0c22e; /* officieel geel gemeente Essen */
+  --color-blue: #14306b;
+  --color-blue-dark: #0b1f4b;
+  --color-white: #ffffff;
+  --color-cream: #fffcf3;
+  --color-slate: #4a5a80;
+  --color-slate-dark: #3c4b70;
+
+  --color-primary: var(--color-blue);
+  --color-primary-contrast: var(--color-white);
+  --color-accent: var(--color-yellow);
+  --color-accent-contrast: var(--color-blue);
+  --color-input-border: #8390ae;
+  --color-success: #2e7d4f;
+  --color-error: #b3261e;
+
+  /* Lettertypes */
+  --font-body: var(--font-brand-body);
+  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 800;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.15;
+
+  /* Typografische schaal (vloeiend tussen mobiel en desktop) */
+  --text-s: 0.875rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl: clamp(2rem, 4vw, 3rem);
+  --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+
+  /* Spacing (vloeiend) */
+  --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
+  --space-s: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
+  --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
+  --space-section: clamp(72px, 8vw, 112px);
+
+  /* Vorm */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-card: 20px;
+  --radius-xl: 24px;
+  --radius-button: 999px;
+  --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
+
+  /* Layout */
+  --container-width: 1104px;
+  --container-narrow: 760px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+/* Nacht: donkerblauw */
+.theme-nacht {
+  --color-bg: var(--color-blue);
+  --color-bg-alt: rgb(255 255 255 / 0.05);
+  --color-text: var(--color-white);
+  --color-text-soft: rgb(255 255 255 / 0.84);
+  --color-text-muted: rgb(255 255 255 / 0.72);
+  --color-border: rgb(255 255 255 / 0.18);
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-frame: rgb(255 255 255 / 0.22);
+  --color-outline: rgb(255 255 255 / 0.6);
+  --color-surface: rgb(255 255 255 / 0.1);
+  --color-surface-soft: rgb(0 0 0 / 0.18);
+  --color-slot: rgb(255 255 255 / 0.08);
+  --color-slot-text: rgb(255 255 255 / 0.7);
+  --color-eyebrow: var(--color-yellow);
+  --color-link: var(--color-yellow);
+  --color-link-hover: var(--color-white);
+  --color-footer: rgb(0 0 0 / 0.22);
+}
+
+/* Brunch: licht */
+.theme-brunch {
+  --color-bg: var(--color-cream);
+  --color-bg-alt: var(--color-white);
+  --color-text: var(--color-blue);
+  --color-text-soft: var(--color-blue);
+  --color-text-muted: var(--color-slate-dark);
+  --color-border: rgb(20 48 107 / 0.12);
+  --color-line: rgb(20 48 107 / 0.12);
+  --color-frame: rgb(20 48 107 / 0.2);
+  --color-outline: var(--color-blue);
+  --color-surface: rgb(20 48 107 / 0.08);
+  --color-surface-soft: var(--color-white);
+  --color-slot: #e9edf6;
+  --color-slot-text: var(--color-slate);
+  --color-eyebrow: var(--color-slate);
+  --color-link: var(--color-blue);
+  --color-link-hover: var(--color-blue-dark);
+  --color-footer: var(--color-blue);
+}

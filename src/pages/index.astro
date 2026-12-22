@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { live, djs, timetable } from '../data/programma';
+
+const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuvelhal, Essen'], ['Inkom', 'Gratis']];
+const lineup = [
+  { title: 'Live vanaf 20:00', slot: 'Foto artiest', acts: live },
+  { title: "Dj's", slot: 'Foto dj', acts: djs },
+];
+---
+
+<BaseLayout theme="nacht">
+  <section id="top" class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">Essen · 27 februari · vanaf 20:00</p>
+      <h1>Nacht van de<br /><span>Burgemeester</span></h1>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p>Het feest van de burgemeester van Essen, met gratis inkom. We starten om 20:00 met enkele kleine optredens, daarna nemen de dj's het over.</p>
+          <div class="hero__buttons">
+            <a class="btn btn--primary" href="#praktisch">Plan je bezoek</a>
+            <a class="btn btn--outline" href="#timetable">Bekijk de timetable</a>
+          </div>
+        </div>
+        <div class="ticket-wrap">
+          <div class="ticket">
+            <p class="ticket__label">Save the date</p>
+            <p class="ticket__title">Nacht van de Burgemeester</p>
+            <div class="ticket__line" aria-hidden="true"></div>
+            <dl>
+              {ticket.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inkom" class="section yellow">
+    <div class="container inkom">
+      <div class="section-head inkom__text">
+        <p class="eyebrow">Inkom</p>
+        <h2>Gratis inkom</h2>
+        <p>Kom op 27 februari vanaf 20:00 naar de Heuvelhal in Essen.</p>
+      </div>
+      <a class="btn btn--blue" href="#praktisch">Praktische info</a>
+    </div>
+  </section>
+
+  <section id="info" class="info">
+    <div class="container info__grid">
+      <div class="section-head">
+        <p class="eyebrow">Over het feest</p>
+        <h2 class="section-title">Het burgemeestersbal krijgt een opvolger</h2>
+      </div>
+      <div class="info__text">
+        <p>De Nacht van de Burgemeester vervangt het vroegere burgemeestersbal: een nieuwe formule, als feest voor Essen.</p>
+        <p>Om 20:00 trappen we af met enkele kleine optredens. Daarna gaat de avond over in een feest met verschillende dj's.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="artiesten" class="section">
+    <div class="container lineup">
+      <div class="section-head">
+        <p class="eyebrow">Line-up</p>
+        <h2 class="section-title">Artiesten</h2>
+      </div>
+      {lineup.map((group) => (
+        <div class="lineup__group">
+          <h3>{group.title}</h3>
+          <div class="lineup__grid">
+            {group.acts.map((act) => (
+              <article>
+                <div class="slot">{group.slot}</div>
+                <div>
+                  <h4>{act.name}</h4>
+                  <p>{act.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="timetable" class="section section--soft">
+    <div class="container times">
+      <div class="section-head">
+        <p class="eyebrow">Programma</p>
+        <h2 class="section-title">Timetable</h2>
+        <p class="times__intro">Eerst live, daarna de dj's. Het feest start om 20:00.</p>
+      </div>
+      <ol>
+        {timetable.map((row) => (
+          <li class:list={{ 'is-end': !row.type }}>
+            <span class="times__hour">{row.time}</span>
+            <span class="times__act">{row.act}</span>
+            {row.type ? <span class:list={['tag', { 'tag--dj': row.type === 'Dj' }]}>{row.type}</span> : <span></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="praktisch" class="section yellow">
+    <div class="container practical">
+      <div class="section-head">
+        <p class="eyebrow">Goed om te weten</p>
+        <h2 class="section-title">Praktisch</h2>
+      </div>
+      <div class="practical__grid">
+        <div class="tile">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          <h3>Waar</h3>
+          <p>Heuvelhal<br />Essen</p>
+        </div>
+        <div class="tile">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          <h3>Wanneer</h3>
+          <p>27 februari<br />Van 20:00 tot [EINDUUR]</p>
+        </div>
+        <div class="tile">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M4 12h16" /><path d="M14 6l6 6-6 6" /></svg>
+          <h3>Bereikbaarheid</h3>
+          <p>Er is voldoende parking en fietsenstalling.</p>
+        </div>
+        <div class="tile">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
+          <h3>Toegang</h3>
+          <p>Gratis inkom.<br />[MINIMUMLEEFTIJD, BETALEN AAN DE BAR]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="crosslink">
+        <div class="crosslink__text">
+          <p class="eyebrow">Ook op het programma</p>
+          <h2>Burgemeesterbrunch</h2>
+          <p>Een ontbijt met de burgemeester op 27 februari in De Moekes. Tickets bestel je op voorhand.</p>
+        </div>
+        <a class="btn btn--primary" href="/burgemeesterbrunch/">Naar de brunch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="container">
+      <h2>Met dank aan onze partners</h2>
+      <div class="partners__grid">
+        {Array.from({ length: 5 }, () => <div class="slot partners__logo">Logo partner</div>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .yellow { background: var(--color-yellow); color: var(--color-blue); --color-eyebrow: var(--color-blue); }
+
+  .hero { overflow: hidden; }
+  .hero__inner { padding-block: clamp(56px, 8vw, 104px) clamp(64px, 8vw, 120px); display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-weight: 900; font-size: clamp(36px, 8vw, 104px); line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; }
+  h1 span { color: var(--color-yellow); }
+  .hero__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 48px; align-items: center; margin-top: 20px; }
+  .hero__text { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .hero__text > p { font-size: 20px; line-height: 1.55; max-width: 520px; color: var(--color-text-soft); }
+  .hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .ticket-wrap { position: relative; display: flex; justify-content: center; padding: 24px 0; }
+  .ticket-wrap::before {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 420px; height: 420px;
+    transform: translate(-50%, -50%); border-radius: 50%; background: var(--color-yellow); opacity: 0.14;
+  }
+  .ticket {
+    position: relative; width: 100%; max-width: 380px; padding: 30px; border-radius: var(--radius-card);
+    background: var(--color-yellow); color: var(--color-blue);
+    display: flex; flex-direction: column; gap: 18px; transform: rotate(-3deg); box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
+  }
+  .ticket__label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .ticket__title { font-family: var(--font-heading); font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
+  .ticket__line { border-top: 2px dashed color-mix(in srgb, var(--color-blue) 40%, transparent); }
+  .ticket dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .ticket dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ticket dd { font-weight: 700; }
+
+  .inkom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px; }
+  .inkom__text { max-width: 720px; }
+  .inkom h2 { font-weight: 900; font-size: clamp(48px, 8vw, 112px); line-height: 0.95; text-transform: uppercase; }
+  .inkom__text p:last-child { font-size: 20px; }
+
+  .info { background: var(--color-bg-alt); border-block: 1px solid var(--color-line); padding-block: clamp(64px, 7vw, 96px); }
+  .info__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 32px 64px; }
+  .info__text { display: flex; flex-direction: column; gap: 18px; color: var(--color-text-soft); font-size: 18px; }
+
+  .lineup { display: flex; flex-direction: column; gap: 48px; }
+  .lineup__group { display: flex; flex-direction: column; gap: 24px; }
+  .lineup h3 {
+    display: flex; align-items: center; gap: 14px; font-family: var(--font-body);
+    font-size: 15px; font-weight: 700; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .lineup h3::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
+  .lineup__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px; }
+  .lineup article { display: flex; flex-direction: column; gap: 16px; }
+  .lineup h4 { font-size: 24px; line-height: 1.6; }
+  .lineup article p { font-size: 15px; color: var(--color-text-muted); }
+
+  .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 64px; align-items: start; }
+  .times__intro { color: var(--color-text-soft); max-width: 360px; }
+  .times ol { padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
+  .times li { display: grid; grid-template-columns: minmax(88px, 120px) minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+  .times__hour { font-family: var(--font-heading); font-weight: 800; font-size: 26px; color: var(--color-yellow); }
+  .times__act { font-weight: 600; font-size: 19px; }
+  .is-end span { color: var(--color-text-muted); }
+  .tag { padding: 4px 12px; border-radius: var(--radius-button); background: var(--color-yellow); color: var(--color-blue); font-size: 13px; font-weight: 700; }
+  .tag--dj { padding-block: 3px; background: none; color: inherit; border: 1.5px solid var(--color-outline); }
+
+  .practical { display: flex; flex-direction: column; gap: 44px; }
+  .practical__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
+  .tile { background: var(--color-white); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .tile svg { fill: none; stroke: var(--color-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile h3 { font-family: var(--font-body); font-size: 19px; font-weight: 700; line-height: 1.6; }
+  .tile p { font-size: 16px; color: var(--color-slate-dark); }
+
+  .partners { border-top: 1px solid var(--color-line); padding-block: clamp(56px, 6vw, 80px); }
+  .partners h2 { font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-muted); }
+  .partners__grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 20px; }
+  .partners__logo { aspect-ratio: 3 / 2; border-radius: 12px; }
+</style>
