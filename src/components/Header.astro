@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import Logo from './Logo.astro';
 
 interface Props { theme?: 'nacht' | 'brunch' }
 const { theme = 'nacht' } = Astro.props;
@@ -9,8 +10,7 @@ const { nav, cta } = site.menus[theme];
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name}, naar de homepage`}>
-      <span>Nacht van de</span>
-      <span class="site-header__logo-accent">Burgemeester</span>
+      <Logo />
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -44,12 +44,9 @@ const { nav, cta } = site.menus[theme];
 <style>
   .site-header { position: relative; z-index: 50; border-bottom: 1px solid var(--color-line); }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 18px; }
-  .site-header__logo {
-    display: flex; flex-direction: column; text-decoration: none; color: var(--color-text);
-    font-family: var(--font-heading); font-weight: 900; font-size: 18px; line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase;
-  }
-  :global(.theme-nacht) .site-header__logo-accent { color: var(--color-accent); }
+  .site-header__logo { flex: 0 1 290px; min-width: 0; color: var(--color-text); }
   .site-nav { display: flex; align-items: center; gap: 4px 26px; font-size: 15px; font-weight: 500; }
+  .site-nav .btn, .site-nav__link { white-space: nowrap; }
   .site-nav__link { color: var(--color-text); text-decoration: none; padding: 10px 0; }
   .site-nav__link:hover { color: var(--color-link); }
 
@@ -64,7 +61,7 @@ const { nav, cta } = site.menus[theme];
   [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
   [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     .site-header__toggle { display: block; }
     .site-nav {
       display: none;

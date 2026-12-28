@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import Logo from './Logo.astro';
 import { needsConsent } from '../lib/consent';
 
 interface Props { theme?: 'nacht' | 'brunch' }
@@ -13,7 +14,7 @@ const socials = [
 
 <footer class:list={['site-footer', `site-footer--${theme}`]}>
   <div class="container site-footer__inner">
-    <div class="site-footer__logo"><span>Nacht van de</span><span>Burgemeester</span></div>
+    <div class="site-footer__logo"><Logo /></div>
     <p>Contact: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
     <p><a href="/privacy/">Privacybeleid</a></p>
     <div class="site-footer__socials">
@@ -38,11 +39,7 @@ const socials = [
 <style>
   .site-footer { background: var(--color-footer); color: rgb(255 255 255 / 0.8); font-size: 15px; }
   .site-footer__inner { padding-block: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
-  .site-footer__logo {
-    display: flex; flex-direction: column; color: var(--color-white);
-    font-family: var(--font-heading); font-weight: 900; font-size: 16px; line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase;
-  }
-  .site-footer__logo span:last-child { color: var(--color-accent); }
+  .site-footer__logo { width: 240px; color: var(--color-white); }
   .site-footer a { color: var(--color-accent); }
   .site-footer--brunch a, .site-footer a:hover { color: var(--color-white); }
   .site-footer__socials { display: flex; gap: var(--space-s); }

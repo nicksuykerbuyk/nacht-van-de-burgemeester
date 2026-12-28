@@ -1,5 +1,5 @@
 /**
- * Maakt public/apple-touch-icon.png (180×180) uit public/favicon.svg.
+ * Maakt public/apple-touch-icon.png (180×180) uit scripts/mini-logo.svg (het mini-logo NVDB).
  * iPhone/iPad gebruiken dit icoon als iemand de site aan het beginscherm toevoegt.
  * Transparante hoeken worden opgevuld met de eerste fill-kleur uit de SVG
  * (iOS maakt zelf de afgeronde hoeken).
@@ -12,10 +12,10 @@
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 
-const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
+const svg = await readFile(new URL('./mini-logo.svg', import.meta.url));
 const background = /fill="(#[0-9a-fA-F]{3,8})"/.exec(svg.toString())?.[1] ?? '#ffffff';
 
-await sharp(svg, { density: 1200 })
+await sharp(svg, { density: 144 })
   .resize(180, 180)
   .flatten({ background })
   .png()
