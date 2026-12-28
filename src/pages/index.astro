@@ -1,12 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { live, djs, timetable } from '../data/programma';
+import { Picture } from 'astro:assets';
+import { acts } from '../data/programma';
 
 const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuvelhal, Essen'], ['Inkom', 'Gratis']];
-const lineup = [
-  { title: 'Live vanaf 20:00', slot: 'Foto artiest', acts: live },
-  { title: "Dj's", slot: 'Foto dj', acts: djs },
-];
 ---
 
 <BaseLayout theme="nacht">
@@ -66,22 +63,19 @@ const lineup = [
         <p class="eyebrow">Line-up</p>
         <h2 class="section-title">Artiesten</h2>
       </div>
-      {lineup.map((group) => (
-        <div class="lineup__group">
-          <h3>{group.title}</h3>
-          <div class="lineup__grid">
-            {group.acts.map((act) => (
-              <article>
-                <div class="slot">{group.slot}</div>
-                <div>
-                  <h4>{act.name}</h4>
-                  <p>{act.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      ))}
+      <div class="lineup__grid">
+        {acts.map((act) => (
+          <article class:list={{ 'is-tba': !act.bekend }}>
+            {act.foto
+              ? <Picture src={act.foto} formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 700px) 380px, 100vw" alt={act.name} class="lineup__photo" />
+              : <div class="slot lineup__card" aria-hidden="true">{act.bekend ? act.name : '?'}</div>}
+            <div>
+              <h3>{act.name}</h3>
+              <p>{act.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -90,14 +84,13 @@ const lineup = [
       <div class="section-head">
         <p class="eyebrow">Programma</p>
         <h2 class="section-title">Timetable</h2>
-        <p class="times__intro">Eerst live, daarna de dj's. Het feest start om 20:00.</p>
+        <p class="times__intro">Het feest start om 20:00. De volgorde en de uren volgen nog.</p>
       </div>
       <ol>
-        {timetable.map((row) => (
-          <li class:list={{ 'is-end': !row.type }}>
-            <span class="times__hour">{row.time}</span>
-            <span class="times__act">{row.act}</span>
-            {row.type ? <span class:list={['tag', { 'tag--dj': row.type === 'Dj' }]}>{row.type}</span> : <span></span>}
+        {acts.map((act) => (
+          <li class:list={{ 'is-tba': !act.bekend }}>
+            <span class="times__hour">Uur volgt</span>
+            <span class="times__act">{act.name}</span>
           </li>
         ))}
       </ol>
@@ -197,26 +190,21 @@ const lineup = [
   .info__text { display: flex; flex-direction: column; gap: 18px; color: var(--color-text-soft); font-size: 18px; }
 
   .lineup { display: flex; flex-direction: column; gap: 48px; }
-  .lineup__group { display: flex; flex-direction: column; gap: 24px; }
-  .lineup h3 {
-    display: flex; align-items: center; gap: 14px; font-family: var(--font-body);
-    font-size: 15px; font-weight: 700; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .lineup h3::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
   .lineup__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px; }
   .lineup article { display: flex; flex-direction: column; gap: 16px; }
-  .lineup h4 { font-size: 24px; line-height: 1.6; }
+  .lineup h3 { font-size: 24px; line-height: 1.6; }
+  .lineup__card { padding: 24px; text-align: center; font-family: var(--font-heading); font-weight: 900; font-size: 34px; line-height: 1; text-transform: uppercase; background: var(--color-yellow); color: var(--color-blue); }
+  .is-tba .lineup__card { background: none; border: 2px dashed var(--color-outline); color: var(--color-text-muted); font-size: 64px; }
+  .lineup :global(.lineup__photo) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); }
   .lineup article p { font-size: 15px; color: var(--color-text-muted); }
 
   .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 64px; align-items: start; }
   .times__intro { color: var(--color-text-soft); max-width: 360px; }
   .times ol { padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
-  .times li { display: grid; grid-template-columns: minmax(88px, 120px) minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
-  .times__hour { font-family: var(--font-heading); font-weight: 800; font-size: 26px; color: var(--color-yellow); }
+  .times li { display: grid; grid-template-columns: minmax(88px, 120px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+  .times__hour { font-family: var(--font-heading); font-weight: 800; font-size: 17px; color: var(--color-yellow); }
   .times__act { font-weight: 600; font-size: 19px; }
-  .is-end span { color: var(--color-text-muted); }
-  .tag { padding: 4px 12px; border-radius: var(--radius-button); background: var(--color-yellow); color: var(--color-blue); font-size: 13px; font-weight: 700; }
-  .tag--dj { padding-block: 3px; background: none; color: inherit; border: 1.5px solid var(--color-outline); }
+  .times .is-tba span { color: var(--color-text-muted); }
 
   .practical { display: flex; flex-direction: column; gap: 44px; }
   .practical__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
