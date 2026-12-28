@@ -66,7 +66,7 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
         {acts.map((act) => (
           <article class:list={{ 'is-tba': !act.bekend }}>
             {act.foto
-              ? <Picture src={act.foto} formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 700px) 380px, 100vw" alt={act.name} class="lineup__photo" />
+              ? <Picture src={act.foto} formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 700px) 380px, 100vw" alt={act.alt ?? act.name} class="lineup__photo" />
               : <div class="slot lineup__card" aria-hidden="true">{act.bekend ? act.name : '?'}</div>}
             <div>
               <h3>{act.name}</h3>
