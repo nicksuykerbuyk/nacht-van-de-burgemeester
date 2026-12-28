@@ -44,9 +44,8 @@ export const site = {
         { label: 'Artiesten', href: '/#artiesten' },
         { label: 'Timetable', href: '/#timetable' },
         { label: 'Praktisch', href: '/#praktisch' },
-        { label: 'Burgemeesterbrunch', href: '/burgemeesterbrunch/' },
       ],
-      cta: { label: 'Gratis inkom', href: '/#inkom' },
+      cta: { label: 'Burgemeesterbrunch', href: '/burgemeesterbrunch/' },
     },
     brunch: {
       nav: [
