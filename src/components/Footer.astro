@@ -15,6 +15,7 @@ const socials = [
   <div class="container site-footer__inner">
     <div class="site-footer__logo"><span>Nacht van de</span><span>Burgemeester</span></div>
     <p>Contact: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+    <p><a href="/privacy/">Privacybeleid</a></p>
     <div class="site-footer__socials">
       {socials.map(({ name, url }) => {
         const Tag = url ? 'a' : 'span';

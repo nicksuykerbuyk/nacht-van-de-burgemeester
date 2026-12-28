@@ -16,6 +16,13 @@ export const site = {
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
+  /** Organisator: staat enkel op de privacypagina */
+  organizer: {
+    name: 'N-VA/PLE Essen',
+    legalForm: 'feitelijke vereniging',
+    address: 'Den Uil 24, 2910 Essen',
+  },
+
   contact: {
     email: 'info@nachtvandeburgemeester.be',
     phone: '',
@@ -107,7 +114,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
+    updated: '2026-12-28',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
