@@ -16,10 +16,8 @@ export const site = {
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
-  organizer: 'N-VA/PLE Essen',
-
   contact: {
-    email: 'info@nvaple.be',
+    email: 'info@nachtvandeburgemeester.be',
     phone: '',
     /** Laat leeg wat niet van toepassing is */
     address: {
@@ -62,7 +60,7 @@ export const site = {
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@nvaple.be',
+    to: 'info@nachtvandeburgemeester.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.

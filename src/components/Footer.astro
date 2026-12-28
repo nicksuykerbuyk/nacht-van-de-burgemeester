@@ -4,18 +4,32 @@ import { needsConsent } from '../lib/consent';
 
 interface Props { theme?: 'nacht' | 'brunch' }
 const { theme = 'nacht' } = Astro.props;
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
-const socialLinks = Object.entries(site.socials).filter(([, url]) => url);
+// Zonder link in site.config.ts staat het icoon er al, maar is het nog niet aanklikbaar.
+const socials = [
+  { name: 'Instagram', url: site.socials.instagram },
+  { name: 'Facebook', url: site.socials.facebook },
+];
 ---
 
 <footer class:list={['site-footer', `site-footer--${theme}`]}>
   <div class="container site-footer__inner">
     <div class="site-footer__logo"><span>Nacht van de</span><span>Burgemeester</span></div>
-    <p>Een organisatie van {site.organizer}</p>
     <p>Contact: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
-    {socialLinks.length > 0
-      ? <p class="site-footer__socials">{socialLinks.map(([name, url]) => <a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a>)}</p>
-      : <p>[SOCIALE MEDIA]</p>}
+    <div class="site-footer__socials">
+      {socials.map(({ name, url }) => {
+        const Tag = url ? 'a' : 'span';
+        const attrs: Record<string, string> = url ? { href: url, target: '_blank', rel: 'noopener', 'aria-label': name } : { role: 'img', 'aria-label': name };
+        return (
+          <Tag class="site-footer__social" {...attrs}>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+              {name === 'Instagram'
+                ? <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><path d="M17.2 6.8h.01" /></>
+                : <path d="M14 21v-7h3l.5-3.5H14V8.3c0-1 .4-1.8 1.9-1.8h1.8V3.3C17.300 3.200 16.400 3 15.300 3 12.600 3 10.500 4.600 10.500 7.700v2.800h-3V14h3v7z" />}
+            </svg>
+          </Tag>
+        );
+      })}
+    </div>
     {needsConsent && <button type="button" data-cookie-settings>Cookie-instellingen</button>}
   </div>
 </footer>
@@ -31,5 +45,7 @@ const socialLinks = Object.entries(site.socials).filter(([, url]) => url);
   .site-footer a { color: var(--color-accent); }
   .site-footer--brunch a, .site-footer a:hover { color: var(--color-white); }
   .site-footer__socials { display: flex; gap: var(--space-s); }
+  .site-footer__social { display: inline-flex; padding: 10px; border: 1.5px solid currentColor; border-radius: 50%; color: var(--color-white); }
+  .site-footer__social svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .site-footer button { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: underline; }
 </style>

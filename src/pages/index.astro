@@ -1,27 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Picture } from 'astro:assets';
-import { acts } from '../data/programma';
+import { acts, timetable } from '../data/programma';
 
-const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuvelhal, Essen'], ['Inkom', 'Gratis']];
+const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuvelhal'], ['Inkom', 'Gratis']];
 ---
 
 <BaseLayout theme="nacht">
   <section id="top" class="hero">
     <div class="container hero__inner">
-      <p class="eyebrow">Essen · 27 februari · vanaf 20:00</p>
+      <p class="eyebrow">27 februari · vanaf 20:00</p>
       <h1>Nacht van de<br /><span>Burgemeester</span></h1>
       <div class="hero__grid">
         <div class="hero__text">
           <p>Het feest van de burgemeester van Essen, met gratis inkom. We starten om 20:00 met enkele kleine optredens, daarna nemen de dj's het over.</p>
           <div class="hero__buttons">
-            <a class="btn btn--primary" href="#praktisch">Plan je bezoek</a>
+            <a class="btn btn--primary" href="#praktisch">Praktisch</a>
             <a class="btn btn--outline" href="#timetable">Bekijk de timetable</a>
           </div>
         </div>
         <div class="ticket-wrap">
           <div class="ticket">
-            <p class="ticket__label">Save the date</p>
             <p class="ticket__title">Nacht van de Burgemeester</p>
             <div class="ticket__line" aria-hidden="true"></div>
             <dl>
@@ -84,13 +83,13 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
       <div class="section-head">
         <p class="eyebrow">Programma</p>
         <h2 class="section-title">Timetable</h2>
-        <p class="times__intro">Het feest start om 20:00. De volgorde en de uren volgen nog.</p>
+        <p class="times__intro">Het feest start om 20:00 en duurt tot 03:00. De andere uren volgen nog.</p>
       </div>
       <ol>
-        {acts.map((act) => (
-          <li class:list={{ 'is-tba': !act.bekend }}>
-            <span class="times__hour">Uur volgt</span>
-            <span class="times__act">{act.name}</span>
+        {timetable.map((row) => (
+          <li class:list={{ 'is-tba': row.soft }}>
+            <span class:list={['times__hour', { 'times__hour--set': row.time }]}>{row.time ?? 'Uur volgt'}</span>
+            <span class="times__act">{row.act}</span>
           </li>
         ))}
       </ol>
@@ -112,17 +111,17 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
         <div class="tile">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
           <h3>Wanneer</h3>
-          <p>27 februari<br />Van 20:00 tot [EINDUUR]</p>
+          <p>27 februari<br />Van 20:00 tot 03:00</p>
         </div>
         <div class="tile">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M4 12h16" /><path d="M14 6l6 6-6 6" /></svg>
           <h3>Bereikbaarheid</h3>
-          <p>Er is voldoende parking en fietsenstalling.</p>
+          <p>Er is voldoende parking en fietsenstalling bij de Heuvelhal.</p>
         </div>
         <div class="tile">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
           <h3>Toegang</h3>
-          <p>Gratis inkom.<br />[MINIMUMLEEFTIJD, BETALEN AAN DE BAR]</p>
+          <p>Gratis inkom.</p>
         </div>
       </div>
     </div>
@@ -145,7 +144,7 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
     <div class="container">
       <h2>Met dank aan onze partners</h2>
       <div class="partners__grid">
-        {Array.from({ length: 5 }, () => <div class="slot partners__logo">Logo partner</div>)}
+        {Array.from({ length: 5 }, () => <div class="slot partners__logo">Binnenkort</div>)}
       </div>
     </div>
   </section>
@@ -173,7 +172,6 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
     background: var(--color-yellow); color: var(--color-blue);
     display: flex; flex-direction: column; gap: 18px; transform: rotate(-3deg); box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
   }
-  .ticket__label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
   .ticket__title { font-family: var(--font-heading); font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
   .ticket__line { border-top: 2px dashed color-mix(in srgb, var(--color-blue) 40%, transparent); }
   .ticket dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
@@ -203,6 +201,7 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
   .times ol { padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
   .times li { display: grid; grid-template-columns: minmax(88px, 120px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
   .times__hour { font-family: var(--font-heading); font-weight: 800; font-size: 17px; color: var(--color-yellow); }
+  .times__hour--set { font-size: 26px; }
   .times__act { font-weight: 600; font-size: 19px; }
   .times .is-tba span { color: var(--color-text-muted); }
 

@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site.config';
 
 const steps = [
-  ['Bestel op voorhand', 'Tickets bestel je vooraf via deze pagina, tot [DEADLINE].'],
+  ['Bestel op voorhand', 'Tickets bestel je vooraf via deze pagina, tot 24 februari.'],
   ['Kom ontbijten', 'Op 27 februari in De Moekes. Het uur volgt nog.'],
-  ['Aan tafel met de burgemeester', 'Ontbijten in het gezelschap van de burgemeester.'],
+  ['Aan tafel met de burgemeester', 'Ontbijten in het gezelschap van Geert Vandekeybus.'],
 ];
 ---
 
@@ -37,7 +37,6 @@ const steps = [
   <section id="hoe" class="section steps">
     <div class="container stacked">
       <div class="section-head">
-        <p class="eyebrow">In drie stappen</p>
         <h2 class="section-title">Hoe werkt het</h2>
       </div>
       <ol>
@@ -55,7 +54,6 @@ const steps = [
   <section id="praktisch" class="section">
     <div class="container stacked">
       <div class="section-head">
-        <p class="eyebrow">Goed om te weten</p>
         <h2 class="section-title">Praktisch</h2>
       </div>
       <div class="facts">
@@ -70,9 +68,8 @@ const steps = [
   <section id="bestellen" class="section order">
     <div class="container order__grid">
       <div class="section-head">
-        <p class="eyebrow">Tickets</p>
         <h2 class="section-title">Bestel je tickets</h2>
-        <p class="order__intro">Tickets zijn enkel op voorhand te bestellen. Bestellen kan tot [DEADLINE].</p>
+        <p class="order__intro">Tickets zijn enkel op voorhand te bestellen. Bestellen kan tot 24 februari.</p>
       </div>
       <!-- Nog niet gekoppeld: verstuurt niets en zegt dat ook aan de bezoeker. -->
       <form id="bestelformulier" data-email={site.contact.email} novalidate>
@@ -91,7 +88,6 @@ const steps = [
     <div class="container">
       <div class="crosslink">
         <div class="crosslink__text">
-          <p class="eyebrow">Ook op het programma</p>
           <h2>Nacht van de Burgemeester</h2>
           <p>Het feest voor Essen op 27 februari in de Heuvelhal: vanaf 20:00 kleine optredens, daarna dj's. Gratis inkom.</p>
         </div>
