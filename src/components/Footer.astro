@@ -5,11 +5,11 @@ import { needsConsent } from '../lib/consent';
 
 interface Props { theme?: 'nacht' | 'brunch' }
 const { theme = 'nacht' } = Astro.props;
-// Zonder link in site.config.ts staat het icoon er al, maar is het nog niet aanklikbaar.
+// Een icoon verschijnt pas zodra de link in site.config.ts ingevuld is.
 const socials = [
   { name: 'Instagram', url: site.socials.instagram },
   { name: 'Facebook', url: site.socials.facebook },
-];
+].filter(({ url }) => url);
 ---
 
 <footer class:list={['site-footer', `site-footer--${theme}`]}>

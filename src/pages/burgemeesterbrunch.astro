@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GoedeDoel from '../components/GoedeDoel.astro';
-import { site } from '../site.config';
 
 const steps = [
-  ['Bestel op voorhand', 'Tickets bestel je vooraf via deze pagina, tot 24 februari.'],
-  ['Kom ontbijten', 'Op 27 februari in De Moekes. Het uur volgt nog.'],
+  ['Bestel op voorhand', 'Binnenkort kan je hier je tickets bestellen, tot 24 februari.'],
+  ['Kom ontbijten', 'Op 27 februari in De Moekes. Het uur maken we binnenkort bekend.'],
   ['Aan tafel met de burgemeester', 'Ontbijten in het gezelschap van Geert Vandekeybus.'],
 ];
 ---
@@ -23,15 +22,15 @@ const steps = [
         <p class="hero__intro">Schuif aan voor een ontbijt met de burgemeester van Essen en steun zo het nieuwe project van De Vlotter. Tickets bestel je op voorhand.</p>
         <dl>
           <div><dt>Datum</dt><dd>27 februari</dd></div>
-          <div><dt>Uur</dt><dd>Nog te bepalen</dd></div>
+          <div><dt>Uur</dt><dd>Binnenkort meer info</dd></div>
           <div><dt>Locatie</dt><dd>De Moekes, Essen</dd></div>
         </dl>
         <div class="hero__buttons">
-          <a class="btn btn--blue" href="#bestellen">Bestel je tickets</a>
+          <a class="btn btn--blue" href="#bestellen">Tickets</a>
           <a class="btn btn--outline" href="#hoe">Hoe werkt het</a>
         </div>
       </div>
-      <div class="hero__photo"><div class="slot">Foto burgemeester of brunch</div></div>
+      <div class="hero__photo"><div class="hero__card" aria-hidden="true"><span>Aan tafel met de</span><strong>Burge&shy;meester</strong></div></div>
     </div>
   </section>
 
@@ -58,10 +57,10 @@ const steps = [
         <h2 class="section-title">Praktisch</h2>
       </div>
       <div class="facts">
-        <div class="fact fact--price"><h3>Prijs</h3><p class="fact__price">[PRIJS]</p><p>per persoon</p></div>
-        <div class="fact"><h3>Inbegrepen</h3><p>[WAT IS INBEGREPEN]</p></div>
+        <div class="fact fact--price"><h3>Prijs</h3><p>Binnenkort meer info</p></div>
+        <div class="fact"><h3>Inbegrepen</h3><p>Binnenkort meer info</p></div>
         <div class="fact"><h3>Waar</h3><p>De Moekes<br />Moerkantsebaan 285a, 2910 Essen</p></div>
-        <div class="fact"><h3>Allergieën</h3><p>Allergie of dieetwens? Vermeld het bij je bestelling.</p></div>
+        <div class="fact"><h3>Allergieën</h3><p>Allergie of dieetwens? Die kan je doorgeven bij je bestelling.</p></div>
       </div>
     </div>
   </section>
@@ -78,16 +77,11 @@ const steps = [
         <h2 class="section-title">Bestel je tickets</h2>
         <p class="order__intro">Tickets zijn enkel op voorhand te bestellen. Bestellen kan tot 24 februari.</p>
       </div>
-      <!-- Nog niet gekoppeld: verstuurt niets en zegt dat ook aan de bezoeker. -->
-      <form id="bestelformulier" data-email={site.contact.email} novalidate>
-        <label>Naam <input type="text" autocomplete="name" required /></label>
-        <label>E-mailadres <input type="email" autocomplete="email" required /></label>
-        <label>Aantal personen <input class="order__count" type="number" min="1" value="2" required /></label>
-        <label>Allergieën of opmerkingen <textarea rows="3"></textarea></label>
-        <button type="submit" class="btn btn--primary">Bestellen</button>
-        <p class="order__status" role="status" aria-live="polite"></p>
-        <p class="order__pay">Betalen via [BETAALMETHODE].</p>
-      </form>
+      <!-- Tijdelijk in plaats van het bestelformulier; het oude formulier staat in de git-geschiedenis. -->
+      <div class="order__soon">
+        <h3>Binnenkort kan je hier bestellen</h3>
+        <p>We werken de laatste details nog uit. De prijs, het uur en het bestelformulier komen op deze pagina.</p>
+      </div>
     </div>
   </section>
 
@@ -104,16 +98,6 @@ const steps = [
   </section>
 </BaseLayout>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('#bestelformulier');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    form.querySelector('.order__status')!.textContent =
-      `Online bestellen kan nog niet, je bestelling is niet verstuurd. Vragen? Mail ${form.dataset.email}.`;
-  });
-</script>
-
 <style>
   .hero { overflow: hidden; padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 112px); }
   .hero__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center; }
@@ -127,7 +111,9 @@ const steps = [
   .hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
   .hero__photo { position: relative; }
   .hero__photo::before { content: ''; position: absolute; top: -36px; right: -36px; width: 220px; height: 220px; border-radius: 50%; background: var(--color-yellow); }
-  .hero__photo .slot { position: relative; aspect-ratio: 1; border-radius: var(--radius-xl); font-size: 15px; }
+  .hero__card { position: relative; aspect-ratio: 1; border-radius: var(--radius-xl); padding: clamp(28px, 4vw, 48px); background: var(--color-blue); color: var(--color-white); display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; font-family: var(--font-heading); }
+  .hero__card span { font-size: 22px; font-weight: 700; }
+  .hero__card strong { font-weight: 900; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; color: var(--color-yellow); text-transform: uppercase; }
 
   .stacked { display: flex; flex-direction: column; gap: 44px; }
   .steps { background: var(--color-white); border-block: 1px solid var(--color-line); }
@@ -142,21 +128,13 @@ const steps = [
   .fact h3 { font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-slate); }
   .fact--price { background: var(--color-yellow); border-color: transparent; }
   .fact--price h3 { color: inherit; }
-  .fact__price { font-family: var(--font-heading); font-weight: 900; font-size: 44px; line-height: 1.05; }
 
   .order { background: var(--color-blue); color: var(--color-white); }
   .order .eyebrow { color: var(--color-yellow); }
   .order__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px 64px; align-items: start; }
   .order__intro { font-size: 18px; opacity: 0.84; max-width: 420px; }
-  form { background: var(--color-white); color: var(--color-blue); border-radius: var(--radius-xl); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px; }
-  label { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
-  input, textarea { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--color-input-border); background: var(--color-white); font-size: 17px; font-weight: 400; }
-  input { min-height: 52px; }
-  textarea { resize: vertical; }
-  .order__count { max-width: 160px; }
-  .order__status { font-weight: 600; }
-  .order__status:empty { display: none; }
-  .order__pay { font-size: 14px; color: var(--color-slate); }
+  .order__soon { background: var(--color-white); color: var(--color-blue); border-radius: var(--radius-xl); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+  .order__soon h3 { font-size: 24px; }
 
   .cross { padding-block: clamp(64px, 7vw, 96px); }
 </style>

@@ -145,15 +145,6 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
       </div>
     </div>
   </section>
-
-  <section class="partners">
-    <div class="container">
-      <h2>Met dank aan onze partners</h2>
-      <div class="partners__grid">
-        {Array.from({ length: 5 }, () => <div class="slot partners__logo">Binnenkort</div>)}
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -217,9 +208,4 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
   .tile svg { fill: none; stroke: var(--color-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tile h3 { font-family: var(--font-body); font-size: 19px; font-weight: 700; line-height: 1.6; }
   .tile p { font-size: 16px; color: var(--color-slate-dark); }
-
-  .partners { border-top: 1px solid var(--color-line); padding-block: clamp(56px, 6vw, 80px); }
-  .partners h2 { font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-muted); }
-  .partners__grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 20px; }
-  .partners__logo { aspect-ratio: 3 / 2; border-radius: 12px; }
 </style>

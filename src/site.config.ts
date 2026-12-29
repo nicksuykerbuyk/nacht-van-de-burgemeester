@@ -56,7 +56,7 @@ export const site = {
         { label: 'Hoe werkt het', href: '/burgemeesterbrunch/#hoe' },
         { label: 'Praktisch', href: '/burgemeesterbrunch/#praktisch' },
       ],
-      cta: { label: 'Tickets bestellen', href: '/burgemeesterbrunch/#bestellen' },
+      cta: { label: 'Tickets', href: '/burgemeesterbrunch/#bestellen' },
     },
   },
 
@@ -116,7 +116,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
