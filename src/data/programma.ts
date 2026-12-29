@@ -25,8 +25,8 @@ export const acts: Act[] = [
 export const timetable: { time?: string; act: string; soft?: boolean }[] = [
   { act: 'To be announced', soft: true },
   { act: 'To be announced', soft: true },
-  { act: 'Café Flambé' },
-  { act: 'Usual' },
+  { time: '21:30', act: 'Usual' },
+  { time: '23:15', act: 'Café Flambé' },
   { time: '01:00', act: 'Omdat Het Kan' },
   { time: '02:00', act: 'DJ Sep' },
   { time: '03:00', act: 'Einde', soft: true },
