@@ -4,6 +4,7 @@
  * Zonder foto toont de kaart enkel de naam.
  */
 import type { ImageMetadata } from 'astro';
+import omdatHetKan from '../assets/artiesten/omdat-het-kan.jpg';
 import cafeFlambe from '../assets/artiesten/cafe-flambe.jpg';
 import usual from '../assets/artiesten/usual.jpg';
 import djSep from '../assets/artiesten/dj-sep.jpg';
@@ -11,7 +12,8 @@ import djSep from '../assets/artiesten/dj-sep.jpg';
 type Act = { name: string; text: string; foto?: ImageMetadata; alt?: string; bekend: boolean };
 
 export const acts: Act[] = [
-  { name: 'Omdat Het Kan', text: 'Dj die je kent van Studio Brussel. Stond eerder op Rock Werchter, Pukkelpop en Tomorrowland.', bekend: true },
+  // Foto (Damon De Backer) en info uit de persmap: https://tap.fm/omdathetkan/epk
+  { name: 'Omdat Het Kan', foto: omdatHetKan, alt: 'Omdat Het Kan met zonnebril en gele jas', text: 'Humo zag “zwangere dolfijntjes” uit de zee springen bij zijn set op Rock Werchter. Je hoort hem elke week in de Filefuif op Studio Brussel en hij presenteert Boitlyf met Average Rob. Speelde ook op The Hive, Kamping Kitsch Club en Suikerrock.', bekend: true },
   { name: 'Café Flambé', foto: cafeFlambe, alt: 'De zes leden van Café Flambé', text: 'Stond in de zomer van 2026 op de affiche van Kobie on Tour in Hoek.', bekend: true },
   { name: 'Usual', foto: usual, alt: 'Het duo Usual op het podium, met cajon en gitaar', text: 'Akoestisch duo met gitaar, cajon en zang. Andy Fontyn en Sam Smedts spelen bekende covers op hun eigen manier, met af en toe een eigen nummer.', bekend: true },
   { name: 'DJ Sep', foto: djSep, alt: 'DJ Sep achter de draaitafels', text: 'Allround dj uit Kalmthout, die ook in Essen geregeld achter de draaitafels staat.', bekend: true },
