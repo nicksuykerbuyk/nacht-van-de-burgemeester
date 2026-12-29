@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GoedeDoel from '../components/GoedeDoel.astro';
 import { Picture } from 'astro:assets';
 import { acts, timetable } from '../data/programma';
 
@@ -13,7 +14,7 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
       <h1>Nacht van de<br /><span>Burgemeester</span></h1>
       <div class="hero__grid">
         <div class="hero__text">
-          <p>Het feest van de burgemeester van Essen, met gratis inkom. We starten om 20:00 met enkele kleine optredens, daarna nemen de dj's het over.</p>
+          <p>Het feest van de burgemeester van Essen, met gratis inkom. We starten om 20:00 met enkele kleine optredens, daarna nemen de dj's het over. Samen zamelen we geld in voor het nieuwe project van De Vlotter in Essen.</p>
           <div class="hero__buttons">
             <a class="btn btn--primary" href="#praktisch">Praktisch</a>
             <a class="btn btn--outline" href="#timetable">Bekijk de timetable</a>
@@ -55,6 +56,11 @@ const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuve
       </div>
     </div>
   </section>
+
+  <GoedeDoel
+    title="Feesten voor De&nbsp;Vlotter"
+    intro="Met de Nacht van de Burgemeester zamelen we geld in voor de nieuwbouw van De Vlotter, het Essense dagcentrum voor mensen met een verstandelijke beperking."
+  />
 
   <section id="artiesten" class="section">
     <div class="container lineup">

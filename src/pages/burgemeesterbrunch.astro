@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GoedeDoel from '../components/GoedeDoel.astro';
 import { site } from '../site.config';
 
 const steps = [
@@ -12,14 +13,14 @@ const steps = [
 <BaseLayout
   theme="brunch"
   title="Burgemeesterbrunch"
-  description="Schuif op 27 februari aan voor een ontbijt met de burgemeester van Essen in De Moekes. Tickets bestel je op voorhand."
+  description="Schuif op 27 februari aan voor een ontbijt met de burgemeester van Essen in De Moekes, ten voordele van De Vlotter. Tickets bestel je op voorhand."
 >
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
         <p class="pill">Essen · 27 februari</p>
         <h1>Burgemeester&shy;brunch</h1>
-        <p class="hero__intro">Schuif aan voor een ontbijt met de burgemeester van Essen. Tickets bestel je op voorhand.</p>
+        <p class="hero__intro">Schuif aan voor een ontbijt met de burgemeester van Essen en steun zo het nieuwe project van De Vlotter. Tickets bestel je op voorhand.</p>
         <dl>
           <div><dt>Datum</dt><dd>27 februari</dd></div>
           <div><dt>Uur</dt><dd>Nog te bepalen</dd></div>
@@ -64,6 +65,12 @@ const steps = [
       </div>
     </div>
   </section>
+
+  <GoedeDoel
+    theme="brunch"
+    title="Ontbijten voor De&nbsp;Vlotter"
+    intro="Met de Burgemeesterbrunch zamelen we geld in voor de nieuwbouw van De Vlotter, het Essense dagcentrum voor mensen met een verstandelijke beperking."
+  />
 
   <section id="bestellen" class="section order">
     <div class="container order__grid">

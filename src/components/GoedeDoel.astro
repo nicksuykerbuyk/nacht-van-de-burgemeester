@@ -1,0 +1,53 @@
+---
+/**
+ * Sectie over het goede doel (De Vlotter), op de Nacht én de brunch.
+ * Bronnen: devlottergaatbouwen.be/over-ons-project en noordernieuws.be (juli 2026).
+ */
+import { site } from '../site.config';
+
+interface Props { theme?: 'nacht' | 'brunch'; title: string; intro: string }
+const { theme = 'nacht', title, intro } = Astro.props;
+
+const cijfers = [
+  ['40', 'plaatsen in het dagcentrum'],
+  ['20', 'woonplekken voor mensen met een verstandelijke beperking'],
+  ['7', 'woonplekken voor mensen met een psychische zorgnood'],
+];
+---
+
+<section id="goede-doel" class:list={['section', 'doel', `doel--${theme}`]}>
+  <div class="container doel__grid">
+    <div class="doel__text">
+      <div class="section-head">
+        {theme === 'nacht' && <p class="eyebrow">Het goede doel</p>}
+        <h2 class="section-title">{title}</h2>
+      </div>
+      <p>{intro}</p>
+      <p>De Vlotter verhuist van een huurpand naar de site van het vroegere Gildenhuis in de Stationsstraat. Daar bouwt Monnikenheide-Spectrum, een voorziening van Emmaüs, een ruimer dagcentrum en woonplekken met begeleiding.</p>
+      <a class="btn btn--blue" href={site.goedeDoel.url} target="_blank" rel="noopener">Ontdek het project</a>
+    </div>
+    <div class="doel__cijfers">
+      <h3>Wat er komt</h3>
+      <dl>
+        {cijfers.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doel { color: var(--color-blue); --color-eyebrow: var(--color-blue); }
+  .doel--nacht { background: var(--color-cream); }
+  .doel--brunch { background: var(--color-yellow); }
+  .doel__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px 64px; align-items: center; }
+  .doel__text { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; font-size: 18px; }
+  .doel__text .btn { margin-top: 8px; }
+  .doel__cijfers { padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-xl); background: var(--color-blue); color: var(--color-white); }
+  .doel__cijfers h3 { font-size: 22px; }
+  dl { margin-top: 12px; }
+  dl div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 18px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  dl div:first-child { border-top: 0; }
+  dl div:last-child { padding-bottom: 0; }
+  dt { font-size: 17px; line-height: 1.45; }
+  dd { grid-column: 1; grid-row: 1; font-family: var(--font-heading); font-weight: 900; font-size: 56px; line-height: 1; color: var(--color-yellow); }
+</style>
