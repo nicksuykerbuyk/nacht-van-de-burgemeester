@@ -4,9 +4,9 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://nacht-van-de-burgemeester.nick-c6f.workers.dev',
+  url: 'https://nachtvandeburgemeester.be',
   /** false = nog niet definitief live: alle pagina's op noindex, klikronde test previewUrl */
-  live: false,
+  live: true,
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://nacht-van-de-burgemeester.nick-c6f.workers.dev',
   name: 'Nacht van de Burgemeester',
