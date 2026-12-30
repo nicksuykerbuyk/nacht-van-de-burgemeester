@@ -3,14 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GoedeDoel from '../components/GoedeDoel.astro';
 import { Picture } from 'astro:assets';
 import { acts, timetable } from '../data/programma';
+import { site } from '../site.config';
 
 const ticket = [['Datum', '27 februari'], ['Start', '20:00'], ['Locatie', 'Heuvelhal'], ['Inkom', 'Gratis']];
+
+/** Event-gegevens voor zoekmachines. Organisator staat bewust enkel op de privacypagina. */
+const event = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicEvent',
+  name: site.name,
+  description: site.description,
+  url: `${site.url}/`,
+  image: [new URL(site.ogImage, site.url).href],
+  startDate: '2027-02-27T20:00:00+01:00',
+  endDate: '2027-02-28T03:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  isAccessibleForFree: true,
+  inLanguage: site.locale,
+  location: {
+    '@type': 'Place',
+    name: 'Heuvelhal',
+    address: { '@type': 'PostalAddress', postalCode: '2910', addressLocality: 'Essen', addressCountry: 'BE' },
+  },
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${site.url}/` },
+  performer: acts.filter((a) => a.bekend).map((a) => ({ '@type': 'PerformingGroup', name: a.name })),
+};
 ---
 
-<BaseLayout theme="nacht">
+<BaseLayout theme="nacht" schema={event}>
   <section id="top" class="hero">
     <div class="container hero__inner">
-      <p class="eyebrow">27 februari · vanaf 20:00</p>
+      <p class="eyebrow">27 februari 2027 · Heuvelhal</p>
       <h1>Nacht van de<br /><span>Burgemeester</span></h1>
       <div class="hero__grid">
         <div class="hero__text">
