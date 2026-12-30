@@ -10,8 +10,10 @@ export const site = {
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://nacht-van-de-burgemeester.nick-c6f.workers.dev',
   name: 'Nacht van de Burgemeester',
+  /** Paginatitel van de homepage in Google */
+  homeTitle: 'Nacht van de Burgemeester Essen | 27 februari 2027, Heuvelhal',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Het feest van de burgemeester van Essen op 27 februari in de Heuvelhal. Vanaf 20:00 kleine optredens, daarna dj\'s. Gratis inkom, ten voordele van De Vlotter.',
+  description: 'Het feest van de burgemeester van Essen op 27 februari 2027 in de Heuvelhal. Vanaf 20:00 kleine optredens, daarna dj\'s. Gratis inkom, ten voordele van De Vlotter.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
